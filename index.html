@@ -1,0 +1,686 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>My Handmade · journals & covers</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: #fff9fc;  /* soft white with pink whisper */
+            color: #2d2d2d;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* main container */
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 2.5rem;
+        }
+
+        /* pink-purple-white palette */
+        :root {
+            --pale-pink: #fce4f0;
+            --light-pink: #f8d0e3;
+            --medium-pink: #f2a6c6;
+            --soft-purple: #c6b0e6;
+            --deep-purple: #9f85c5;
+            --white: #ffffff;
+            --off-white: #fefafc;
+            --gray-soft: #5e5e5e;
+        }
+
+        /* typography */
+        h1, h2, h3 {
+            font-weight: 340;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 320;
+            color: #4a2f4a;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+            border-left: 8px solid var(--soft-purple);
+            padding-left: 1.2rem;
+            color: #3f2e49;
+            font-weight: 340;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #4a2f5a;
+            margin-bottom: 0.5rem;
+        }
+
+        /* header / nav (minimal) */
+        .nav-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            background: var(--white);
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            box-shadow: 0 8px 18px -6px rgba(198, 176, 230, 0.3);
+            border: 1px solid #f3d9ed;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 300;
+            background: linear-gradient(135deg, #bb8fc2, #a574b5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #5b4b62;
+            font-weight: 450;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            border-bottom-color: var(--soft-purple);
+            color: #7f4ca3;
+        }
+
+        /* about section (with photo placeholder) */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            background: var(--white);
+            border-radius: 2rem;
+            padding: 2rem 2.5rem;
+            margin: 2.5rem 0;
+            align-items: center;
+            box-shadow: 0 12px 28px -8px rgba(175, 130, 200, 0.15);
+            border: 1px solid #f8e1ef;
+        }
+
+        .about-text {
+            flex: 2 1 280px;
+        }
+
+        .about-text p {
+            font-size: 1.2rem;
+            color: #3b2e41;
+            margin-bottom: 1rem;
+        }
+
+        .photo-placeholder {
+            flex: 1 1 200px;
+            background: linear-gradient(145deg, #fae0f0, #ecd4f0);
+            border-radius: 28px;
+            padding: 2rem 1rem;
+            text-align: center;
+            border: 2px dashed var(--soft-purple);
+            color: #8b6d9b;
+            font-weight: 400;
+            box-shadow: inset 0 2px 6px #ffffff, 0 6px 12px #e7d0f0;
+        }
+
+        .photo-placeholder span {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+
+        /* categories section (handmade journals & sketchbooks) */
+        .category-block {
+            background: #fdf6fd;
+            border-radius: 3rem 3rem 2rem 2rem;
+            padding: 2.2rem 2rem;
+            margin: 2.5rem 0;
+            border: 1px solid #f3daf0;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: 0 10px 18px #f0daea;
+            transition: 0.15s ease;
+            border: 1px solid #ffe4f2;
+        }
+
+        .product-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 20px 24px -8px #d9bddb;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            aspect-ratio: 1 / 1.1;
+            background: #f9ecf2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #b495bb;
+            font-size: 1rem;
+            gap: 0.2rem;
+            border-bottom: 2px solid #f5d3f0;
+            padding: 1rem;
+        }
+
+        .image-placeholder i {
+            font-size: 2.8rem;
+            opacity: 0.5;
+            font-style: normal;
+        }
+
+        .price-badge {
+            background: #efe2ff;
+            color: #5d3b75;
+            font-weight: 600;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.8rem 1rem 0.2rem;
+            font-size: 1.2rem;
+        }
+
+        .card-content {
+            padding: 0.8rem 1.2rem 1.5rem;
+        }
+
+        .card-content p {
+            color: #5a4b62;
+        }
+
+        /* B Binary specific (featured) */
+        .featured-journal {
+            background: #faf0fe;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 2px solid #e3c9f5;
+        }
+
+        .binary-showcase {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: flex-start;
+        }
+
+        .binary-gallery {
+            flex: 2 1 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .hero-img {
+            width: 100%;
+            background: #f3ddf3;
+            border-radius: 30px;
+            padding: 1.8rem 0.5rem;
+            text-align: center;
+            border: 1px solid #dbbae9;
+            box-shadow: 0 4px 10px #f0def5;
+        }
+
+        .hero-img img {
+            max-width: 100%;
+            border-radius: 18px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .thumbnails {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .thumb {
+            flex: 1 1 80px;
+            background: #f7e9fc;
+            border-radius: 16px;
+            padding: 0.8rem 0.2rem;
+            text-align: center;
+            color: #885e9c;
+            font-size: 0.9rem;
+            border: 1px solid #c9b0e6;
+        }
+
+        .binary-details {
+            flex: 1 1 260px;
+            background: white;
+            border-radius: 2rem;
+            padding: 1.8rem 1.8rem 2.2rem;
+            box-shadow: 0 12px 24px #edddf5;
+        }
+
+        .price-lg {
+            font-size: 2rem;
+            color: #9f4faa;
+            font-weight: 300;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .select-cart {
+            margin: 1.5rem 0 0.8rem;
+        }
+
+        .cart-row {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .cart-btn {
+            background: var(--soft-purple);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            padding: 0.8rem 2.2rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid #baa0dc;
+        }
+
+        .cart-btn:hover {
+            background: #b197db;
+            box-shadow: 0 6px 14px #ccb1e6;
+        }
+
+        .option-note {
+            font-size: 0.95rem;
+            color: #6b4f78;
+            margin: 1rem 0 0.2rem;
+        }
+
+        /* checkout flow / shipping / lead form */
+        .checkout-section {
+            background: #fef5fd;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 2.8rem 0;
+            border: 1px solid #f2d7f0;
+        }
+
+        .shipping-fee {
+            background: #fae2fc;
+            padding: 1rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 1rem 0 1.5rem;
+            font-weight: 500;
+            color: #542c63;
+            font-size: 1.2rem;
+        }
+
+        .lead-form {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+            box-shadow: 0 6px 18px #edd0f5;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #5b3872;
+            font-size: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        .form-group input, .form-group textarea {
+            border: 1px solid #f0c8e3;
+            border-radius: 50px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1rem;
+            background: #fefcff;
+            transition: 0.15s;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: #b590d5;
+            box-shadow: 0 0 0 3px #f2dcff;
+        }
+
+        .checkout-button {
+            background: #c07fcb;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 340;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: 0.2s;
+            border: 1px solid #d5a0e6;
+            margin-top: 1rem;
+        }
+
+        .checkout-button:hover {
+            background: #ab6abb;
+            box-shadow: 0 12px 22px #dbb2ee;
+        }
+
+        .fine-note {
+            font-size: 0.9rem;
+            color: #7c6191;
+            margin: 0.5rem 0;
+            text-align: right;
+        }
+
+        .contact-row {
+            background: var(--white);
+            border-radius: 40px;
+            padding: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0 1rem;
+            border: 1px solid #f3daf2;
+        }
+
+        .contact-info {
+            font-size: 1.5rem;
+            font-weight: 300;
+            color: #4f3762;
+        }
+
+        .footer-note {
+            text-align: center;
+            color: #8a78a0;
+            margin-top: 2.5rem;
+            font-size: 0.95rem;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, #fadadd, #c7b0e6, #fadadd);
+            margin: 2rem 0;
+        }
+
+        /* mobile fine-tune */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.9rem; }
+            .nav-row { flex-direction: column; gap: 1rem; }
+            .nav-links { gap: 1.5rem; justify-content: center; }
+            .binary-showcase { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <!-- header / navigation -->
+        <div class="nav-row">
+            <span class="logo">✧ My Handmade ✧</span>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#journals">Handmade Journals</a>
+                <a href="#sketchbooks">Sketchbooks & covers</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+
+        <!-- ABOUT section (with photo placeholder) -->
+        <section id="about">
+            <h2>About</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Every stitch tells a story. I bind hardcover journals, portable sketchbooks, and textured covers using archival materials and a love for slow craft. Based in Pakistan, shipping nationwide.</p>
+                    <p>💬 <strong>0337-4740727</strong> — call or WhatsApp for custom orders.</p>
+                    <p style="margin-top: 1rem;">⭐ featured work: B Binary 01 (handbound hardcover, 280 pages, earth tone threads)</p>
+                </div>
+                <div class="photo-placeholder">
+                    <span>📸</span> artisan portrait <br> (your photo here)
+                </div>
+            </div>
+        </section>
+
+        <!-- HANDMADE JOURNALS section -->
+        <section id="journals">
+            <h2>Handmade Journals</h2>
+            <div class="category-block">
+                <div class="card-grid">
+                    <!-- card 1 -->
+                    <div class="product-card">
+                        <div class="image-placeholder">
+                            <i>🖼️</i> journal cover <br> (image placeholder)
+                        </div>
+                        <div class="card-content">
+                            <h3>Classic bound</h3>
+                            <p>180 pages, cotton thread</p>
+                            <div class="price-badge">Rs. 1250</div>
+                        </div>
+                    </div>
+                    <!-- card 2 -->
+                    <div class="product-card">
+                        <div class="image-placeholder">
+                            <i>🖼️</i> journal cover <br> (image placeholder)
+                        </div>
+                        <div class="card-content">
+                            <h3>Botanical print</h3>
+                            <p>hand-marbled ends</p>
+                            <div class="price-badge">Rs. 1399</div>
+                        </div>
+                    </div>
+                    <!-- card 3 (extra) -->
+                    <div class="product-card">
+                        <div class="image-placeholder">
+                            <i>🖼️</i> journal cover <br> (image placeholder)
+                        </div>
+                        <div class="card-content">
+                            <h3>Mini travel</h3>
+                            <p>A6, elastic closure</p>
+                            <div class="price-badge">Rs. 990</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SKETCHBOOKS & PORTABLE HARD COVERS -->
+        <section id="sketchbooks">
+            <h2>Sketchbooks & portable hard covers</h2>
+            <div class="category-block">
+                <div class="card-grid">
+                    <div class="product-card">
+                        <div class="image-placeholder"><i>🖼️</i> sketchbook (placeholder)</div>
+                        <div class="card-content">
+                            <h3>Field sketch A5</h3>
+                            <p>140gsm, hard cover</p>
+                            <div class="price-badge">Rs. 1450</div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="image-placeholder"><i>🖼️</i> cover (placeholder)</div>
+                        <div class="card-content">
+                            <h3>Watercolour cover</h3>
+                            <p>removable, waxed canvas</p>
+                            <div class="price-badge">Rs. 1100</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCT: B Binary 01 (with add to cart & lead) -->
+        <section id="b-binary-feature">
+            <h2>✨ featured: B Binary 01</h2>
+            <div class="featured-journal">
+                <div class="binary-showcase">
+                    <!-- gallery + hero image (actual URLs) -->
+                    <div class="binary-gallery">
+                        <div class="hero-img">
+                            <img src="https://i.ibb.co/Ldx9PbdR/In-Shot-20260205-173105950.jpg" alt="B Binary 01 hero" style="max-width:100%; border-radius:18px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div style="display:none; background:#edd2f0; padding:2rem;">🖼️ hero placeholder</div>
+                        </div>
+                        <div class="thumbnails">
+                            <div class="thumb"><img src="https://i.ibb.co/nqk6ZcPw/BW2.jpg" alt="BW2" style="max-width:100%; border-radius:12px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div style="display:none;">📷 img2</div></div>
+                            <div class="thumb"><img src="https://i.ibb.co/BKGyJ8Rf/BW3.jpg" alt="BW3" style="max-width:100%; border-radius:12px;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div style="display:none;">📷 img3</div></div>
+                            <div class="thumb">➕ more</div>
+                        </div>
+                    </div>
+                    <!-- details + add to cart / proceed -->
+                    <div class="binary-details">
+                        <h3 style="margin-bottom:0;">B Binary 01</h3>
+                        <p style="color:#64506e;">Handmade Hardbind Journal Diary · 240 pages, handmade paper</p>
+                        <div class="price-lg">Rs. 1499/-</div>
+                        
+                        <!-- select / add to cart option -->
+                        <div class="select-cart">
+                            <div class="cart-row">
+                                <span style="font-weight:500;">🔽 if you select B Binary:</span>
+                                <button class="cart-btn" id="addToCartBtn" onclick="document.getElementById('checkoutFlow').style.display='block'">➕ Add to Cart</button>
+                            </div>
+                            <p class="option-note" style="margin-top:0.5rem;">(click "Add to Cart" to show checkout)</p>
+                        </div>
+
+                        <!-- hidden until add to cart (proceed, shipping fee & lead form) -->
+                        <div id="checkoutFlow" style="display:none; margin-top:2rem; border-top:2px dashed #e4c1f0; padding-top:1.5rem;">
+                            <p style="font-weight:600;">✔ B Binary in cart</p>
+                            <button class="cart-btn" style="background:#b28cd6;" id="proceedToCheckBtn" onclick="document.getElementById('leadFormBlock').style.display='block';">Proceed to Checkout</button>
+                            
+                            <!-- shipping fee appears after proceed? both shown after proceed: -->
+                            <div id="leadFormBlock" style="display:none; margin-top:2rem;">
+                                <div class="shipping-fee">🚚 shipping fee: Rs. 250</div>
+                                <!-- LEAD FORM -->
+                                <div class="lead-form" id="leadForm">
+                                    <h3 style="margin-bottom:0; padding-left:0.5rem;">📋 your contact</h3>
+                                    <div class="form-group">
+                                        <label>Full name</label>
+                                        <input type="text" id="nameInput" placeholder="e.g. Fatima Khan">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Contact / phone</label>
+                                        <input type="tel" id="contactInput" placeholder="0337-4740727">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Address (with city)</label>
+                                        <textarea id="addressInput" rows="2" placeholder="street, city..."></textarea>
+                                    </div>
+                                    <button class="checkout-button" id="checkoutFinalBtn">CHECKOUT</button>
+                                    <div class="fine-note">after checkout, details sent to mariumijazali.110@gmail.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT section (with phone, placeholder for extra) -->
+        <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-row">
+                <span class="contact-info">📞 0337-4740727</span>
+                <span style="color:#9a7bb5;">mariumijazali.110@gmail.com</span>
+                <span style="background:#eed9fc; padding:0.5rem 1.2rem; border-radius:60px;">📍 Lahore / nationwide ship</span>
+            </div>
+            <div style="background: #fbedff; border-radius: 2rem; padding: 1.5rem; text-align: center; color:#634d77;">
+                ⚡ placeholders for more contact photos / store front
+            </div>
+        </section>
+
+        <!-- small footer / shipping note -->
+        <hr>
+        <div class="footer-note">
+            ✦ all prices include materials ✦ shipping flat Rs. 250 ✦ handmade with pink & purple love ✦
+        </div>
+    </div>
+
+    <!-- tiny script to simulate email trigger (console + alert) and show/hide flows -->
+    <script>
+        (function() {
+            // ensure that the checkout flow starts hidden (already hidden via CSS)
+            const addBtn = document.getElementById('addToCartBtn');
+            const proceedBtn = document.getElementById('proceedToCheckBtn');
+            const checkoutFinal = document.getElementById('checkoutFinalBtn');
+            const checkoutFlowDiv = document.getElementById('checkoutFlow');
+            const leadBlock = document.getElementById('leadFormBlock');
+
+            // add to cart reveals checkoutFlow
+            addBtn.addEventListener('click', function() {
+                checkoutFlowDiv.style.display = 'block';
+                // (optional notification)
+            });
+
+            // proceed button reveals lead form
+            proceedBtn.addEventListener('click', function() {
+                leadBlock.style.display = 'block';
+            });
+
+            // final CHECKOUT: collect data, show alert, simulate email
+            checkoutFinal.addEventListener('click', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('nameInput').value.trim() || 'not provided';
+                const phone = document.getElementById('contactInput').value.trim() || 'not provided';
+                const addr = document.getElementById('addressInput').value.trim() || 'not provided';
+
+                alert(`✅ order summary:\nname: ${name}\ncontact: ${phone}\naddress: ${addr}\nshipping: Rs.250\n\n(Simulated email to mariumijazali.110@gmail.com)`);
+                
+                // In a real environment, you'd send to a backend. 
+                // For portfolio placeholder we just log.
+                console.log('lead sent to mariumijazali.110@gmail.com', { name, phone, addr, product: 'B Binary 01', price: 1499, shipping: 250 });
+
+                // optionally reset form after checkout? we leave as is for demo.
+                // (you could clear fields, but we keep for convenience)
+            });
+        })();
+    </script>
+
+    <!-- ensure that if images fail to load, they show a background placeholder (already covered with onerror fallback) -->
+    <!-- additional inline fallback for the main hero images (they are remote, but will display if reachable) -->
+</body>
+</html>
+```
